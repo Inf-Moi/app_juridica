@@ -1,0 +1,19 @@
+node_modules/
+release/
+npm-debug.log*
+
+# Dependencias
+node_modules/
+
+# Builds y paquetes generados
+dist/
+build/
+release/
+
+# Ejecutables
+*.exe
+
+# Variables de entorno
+.env
+.env.*
+!.env.example

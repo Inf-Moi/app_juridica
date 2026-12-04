@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>App Jurídica</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./overrides.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegación principal">
+        <div class="brand"><div class="brand-mark">⚖</div><div><strong>app_jurídica</strong><small>Gestión de expedientes</small></div></div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="dashboard"><span>⌂</span>Inicio</button>
+          <button class="nav-item" data-view="clients"><span>♧</span>Clientes</button>
+          <button class="nav-item" data-view="cases"><span>▣</span>Expedientes</button>
+          <button class="nav-item" data-view="procedures"><span>▤</span>Trámites</button>
+          <button class="nav-item" data-view="documents"><span>▧</span>Documentos</button>
+        </nav>
+        <div class="sidebar-rule"></div>
+        <p class="sidebar-label">ADMINISTRACIÓN</p>
+        <nav class="nav-list compact">
+          <button class="nav-item" data-view="users"><span>♙</span>Usuarios</button>
+          <button class="nav-item" data-view="reports"><span>▥</span>Reportes</button>
+          <button class="nav-item" data-view="settings"><span>⚙</span>Configuración</button>
+        </nav>
+        <div class="sidebar-note"><span>◉</span><div><strong>Datos locales</strong><small id="workspaceLabel">Sin carpeta vinculada</small></div></div>
+        <div class="profile"><span class="avatar">AD</span><div><strong>Administrador local</strong><small>Rol administrador</small></div><button aria-label="Opciones">⌄</button></div>
+      </aside>
+      <main class="content">
+        <header class="topbar">
+          <label class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Buscar en el sistema..." autocomplete="off"><kbd>Ctrl K</kbd></label>
+          <div class="top-actions"><button class="icon-button" aria-label="Notificaciones">♧<i></i></button><button class="icon-button" aria-label="Ayuda">?</button></div>
+        </header>
+        <div id="appView" class="app-view"></div>
+      </main>
+    </div>
+    <dialog id="entityDialog" class="entity-dialog">
+      <form id="entityForm"><button type="button" id="closeDialogButton" class="dialog-close" aria-label="Cerrar">×</button><div id="dialogContent"></div></form>
+    </dialog>
+    <dialog id="documentDialog" class="entity-dialog">
+      <form id="documentForm"><button type="button" id="closeDocumentDialogButton" class="dialog-close" aria-label="Cerrar">×</button><div id="documentDialogContent"></div></form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

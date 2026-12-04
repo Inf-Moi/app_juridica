@@ -1,0 +1,33 @@
+.nav-item.active {
+  color: #ffffff;
+  background: #1066ec;
+}
+
+.badge.active,
+.badge.success,
+.badge.scheduled {
+  color: #198b65;
+  background: #eaf8f2;
+}
+
+.badge.review,
+.badge.pending {
+  color: #bd7a13;
+  background: #fff5e5;
+}
+
+.badge.hearing {
+  color: #7658c9;
+  background: #f0ecff;
+}
+
+.badge.closed,
+.badge.inactive {
+  color: #6f7e94;
+  background: #eff2f6;
+}
+
+.badge.overdue {
+  color: #c14152;
+  background: #fff0f2;
+}

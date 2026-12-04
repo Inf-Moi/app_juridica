@@ -1,0 +1,33 @@
+{
+  "name": "app_juridica",
+  "version": "0.1.0",
+  "description": "Prototipo de fase 1 para la gestión de archivos.",
+  "main": "src/main.js",
+  "author": "Equipo de proyecto",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "sv.appjuridica.desktop",
+    "productName": "App Jurídica",
+    "directories": { "output": "release" },
+    "files": ["src/**/*", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "app_juridica-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "App Jurídica"
+    }
+  }
+}
