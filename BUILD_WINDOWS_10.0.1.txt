@@ -1,0 +1,22 @@
+BUILD WINDOWS 10.0.1
+
+1) Abrir PowerShell en la raíz del proyecto.
+2) Ejecutar: npm ci
+3) Ejecutar: npm start
+4) Validar la aplicación.
+5) Ejecutar: npm run package
+
+Salida esperada:
+release/app_juridica-Setup.exe
+release/app_juridica-Setup.exe.blockmap
+release/latest.yml
+
+PUBLICACIÓN AUTOMÁTICA:
+1) Confirmar que package.json tenga version 10.0.1.
+2) Commit y push a main.
+3) Crear y publicar etiqueta: git tag v10.0.1
+4) Ejecutar: git push origin v10.0.1
+5) GitHub Actions construirá el instalador y publicará la Release.
+
+NOTA:
+No agregar node_modules, release, dist, build ni .exe al repositorio.

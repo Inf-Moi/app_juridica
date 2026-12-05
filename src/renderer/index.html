@@ -4,14 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f7fb">
-    <title>App Jurídica</title>
+    <title>app-judicial</title>
     <link rel="stylesheet" href="./styles.css">
     <link rel="stylesheet" href="./overrides.css">
   </head>
   <body>
-    <div class="app-shell">
+    <section id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <div class="login-brand"><div class="login-logo">⚖</div><div><strong>app-judicial</strong><small>Gestión de Expedientes y Documentos Jurídicos</small></div></div>
+        <p class="eyebrow">ACCESO AL SISTEMA</p>
+        <h1>Iniciar sesión</h1>
+        <p class="login-copy">Accede con tu cuenta para gestionar clientes, expedientes, trámites y documentación.</p>
+        <form id="loginForm" class="login-form">
+          <label class="field full">Correo electrónico<input id="loginEmail" type="email" required autocomplete="username" placeholder="admin@app-juridica.local"></label>
+          <label class="field full">Contraseña<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••"></label>
+          <label class="remember-line"><input id="rememberSession" type="checkbox" checked> Mantener sesión en este equipo</label>
+          <button class="button primary full-button" type="submit">Entrar al sistema</button>
+          <p id="loginError" class="login-error" aria-live="polite"></p>
+        </form>
+        <div class="login-hint">Acceso inicial de demostración: <strong>admin@app-juridica.local</strong> · <strong>Admin123!</strong></div>
+      </div>
+    </section>
+
+    <div class="app-shell hidden" id="appShell">
       <aside class="sidebar" aria-label="Navegación principal">
-        <div class="brand"><div class="brand-mark">⚖</div><div><strong>app_jurídica</strong><small>Gestión de expedientes</small></div></div>
+        <div class="brand"><div class="brand-mark">⚖</div><div><strong>app-judicial</strong><small>Gestión jurídica</small></div></div>
         <nav class="nav-list">
           <button class="nav-item active" data-view="dashboard"><span>⌂</span>Inicio</button>
           <button class="nav-item" data-view="clients"><span>♧</span>Clientes</button>
@@ -24,24 +41,28 @@
         <nav class="nav-list compact">
           <button class="nav-item" data-view="users"><span>♙</span>Usuarios</button>
           <button class="nav-item" data-view="reports"><span>▥</span>Reportes</button>
-          <button class="nav-item" data-view="settings"><span>⚙</span>Configuración</button>
+          <button class="nav-item" data-view="settings"><span>⚙</span>Configuración</button><button class="nav-item" data-view="audit"><span>◫</span>Auditoría</button>
         </nav>
         <div class="sidebar-note"><span>◉</span><div><strong>Datos locales</strong><small id="workspaceLabel">Sin carpeta vinculada</small></div></div>
-        <div class="profile"><span class="avatar">AD</span><div><strong>Administrador local</strong><small>Rol administrador</small></div><button aria-label="Opciones">⌄</button></div>
+        <div class="profile"><span class="avatar" id="profileAvatar">AD</span><div><strong id="profileName">Administrador local</strong><small id="profileRole">Administrador</small></div><button data-action="logout" aria-label="Cerrar sesión">↪</button></div>
       </aside>
       <main class="content">
         <header class="topbar">
           <label class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Buscar en el sistema..." autocomplete="off"><kbd>Ctrl K</kbd></label>
-          <div class="top-actions"><button class="icon-button" aria-label="Notificaciones">♧<i></i></button><button class="icon-button" aria-label="Ayuda">?</button></div>
+          <div class="top-actions"><button class="icon-button" data-action="check-updates" aria-label="Buscar actualizaciones">↻</button><button class="icon-button" data-action="about" aria-label="Acerca de app_juridica">?</button></div>
         </header>
         <div id="appView" class="app-view"></div>
       </main>
     </div>
+
     <dialog id="entityDialog" class="entity-dialog">
       <form id="entityForm"><button type="button" id="closeDialogButton" class="dialog-close" aria-label="Cerrar">×</button><div id="dialogContent"></div></form>
     </dialog>
     <dialog id="documentDialog" class="entity-dialog">
       <form id="documentForm"><button type="button" id="closeDocumentDialogButton" class="dialog-close" aria-label="Cerrar">×</button><div id="documentDialogContent"></div></form>
+    </dialog>
+    <dialog id="securityDialog" class="entity-dialog">
+      <form id="securityForm"><button type="button" id="closeSecurityDialogButton" class="dialog-close" aria-label="Cerrar">×</button><div id="securityDialogContent"></div></form>
     </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="./app.js"></script>
